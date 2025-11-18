@@ -20,9 +20,8 @@ def get_connection() -> pymysql.connections.Connection:
 def execute_write(query: str, params: Iterable[Any]) -> int:
     conn = get_connection()
     try:
-        with conn:
-            with conn.cursor() as cursor:
-                cursor.execute(query, tuple(params))
+        with conn.cursor() as cursor:
+            cursor.execute(query, tuple(params))
             conn.commit()
             return cursor.lastrowid
     finally:
@@ -32,9 +31,8 @@ def execute_write(query: str, params: Iterable[Any]) -> int:
 def execute_read(query: str, params: Iterable[Any]) -> List[dict]:
     conn = get_connection()
     try:
-        with conn:
-            with conn.cursor() as cursor:
-                cursor.execute(query, tuple(params))
-                return cursor.fetchall()
+        with conn.cursor() as cursor:
+            cursor.execute(query, tuple(params))
+            return cursor.fetchall()
     finally:
         conn.close()
